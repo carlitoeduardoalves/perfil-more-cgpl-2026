@@ -149,12 +149,19 @@ html.wide #start>.field:nth-of-type(4){grid-column:2;grid-row:1/span 4;margin-to
 html.wide #start>.row{grid-column:2;grid-row:5;align-self:start}
 html.wide body{padding-block:12px 16px}
 html.wide .wrap{gap:12px}
+/* v1.5 — botão de tela cheia (só em telas grandes) */
+.fs{display:none;align-items:center;gap:6px;font:600 13px var(--display);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+html.big .fs:not([hidden]){display:inline-flex}
+.fs:focus-visible{outline:3px solid var(--ciano);outline-offset:2px}
 </style>
 
 <div class="wrap">
   <header class="top">
     <div class="brand">Hub do Conhecimento · <b>PMI-PE</b></div>
-    <div class="pill">XVI CGPL 2026</div>
+    <div class="row" style="flex-wrap:nowrap">
+      <button class="fs" id="btnFs" type="button" hidden aria-label="Tela cheia"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Tela cheia</span></button>
+      <div class="pill">XVI CGPL 2026</div>
+    </div>
   </header>
 
   <!-- 1. START -->
@@ -295,7 +302,7 @@ html.wide .wrap{gap:12px}
     </div>
   </section>
 
-  <footer>Uma experiência do Hub do Conhecimento · PMI Pernambuco · XVI Conferência de Gestão, Projetos e Liderança 2026<br>Conteúdo baseado em PMI Essentials: M.O.R.E. – Maximizing Project Success (PMI, 2025). M.O.R.E. e PMI Talent Triangle® são do Project Management Institute. Versão 1.4.</footer>
+  <footer>Uma experiência do Hub do Conhecimento · PMI Pernambuco · XVI Conferência de Gestão, Projetos e Liderança 2026<br>Conteúdo baseado em PMI Essentials: M.O.R.E. – Maximizing Project Success (PMI, 2025). M.O.R.E. e PMI Talent Triangle® são do Project Management Institute. Versão 1.5.</footer>
 
   <section class="admin" id="adminPin" hidden>
     <h3>Área da equipe do Hub</h3>
@@ -330,6 +337,16 @@ html.wide .wrap{gap:12px}
     root.style.setProperty('--w', base+'px');
   }
   fit(); window.addEventListener('resize', fit); window.addEventListener('orientationchange', fit);
+  /* v1.5 — tela cheia */
+  var el=document.documentElement, b=document.getElementById('btnFs');
+  var req=el.requestFullscreen||el.webkitRequestFullscreen, exit=document.exitFullscreen||document.webkitExitFullscreen;
+  function isFs(){ return !!(document.fullscreenElement||document.webkitFullscreenElement); }
+  function sync(){ b.querySelector('span').textContent = isFs() ? 'Sair da tela cheia' : 'Tela cheia'; b.setAttribute('aria-label', b.textContent.trim()); fit(); }
+  if(b && req && exit && (document.fullscreenEnabled||document.webkitFullscreenEnabled)){
+    b.hidden=false;
+    b.addEventListener('click', function(){ try{ var r = isFs() ? exit.call(document) : req.call(el); if(r && r.catch) r.catch(function(){}); }catch(e){} });
+    document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync);
+  }
 })();
 </script>
 <script>
