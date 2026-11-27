@@ -151,7 +151,7 @@ html.wide body{padding-block:12px 16px}
 html.wide .wrap{gap:12px}
 /* v1.5 — botão de tela cheia (só em telas grandes) */
 .fs{display:none;align-items:center;gap:6px;font:600 13px var(--display);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
-html.big .fs:not([hidden]){display:inline-flex}
+@media (min-width:600px){.fs:not([hidden]){display:inline-flex}}
 .fs:focus-visible{outline:3px solid var(--ciano);outline-offset:2px}
 </style>
 
@@ -302,7 +302,7 @@ html.big .fs:not([hidden]){display:inline-flex}
     </div>
   </section>
 
-  <footer>Uma experiência do Hub do Conhecimento · PMI Pernambuco · XVI Conferência de Gestão, Projetos e Liderança 2026<br>Conteúdo baseado em PMI Essentials: M.O.R.E. – Maximizing Project Success (PMI, 2025). M.O.R.E. e PMI Talent Triangle® são do Project Management Institute. Versão 1.5.</footer>
+  <footer>Uma experiência do Hub do Conhecimento · PMI Pernambuco · XVI Conferência de Gestão, Projetos e Liderança 2026<br>Conteúdo baseado em PMI Essentials: M.O.R.E. – Maximizing Project Success (PMI, 2025). M.O.R.E. e PMI Talent Triangle® são do Project Management Institute. Versão 1.6.</footer>
 
   <section class="admin" id="adminPin" hidden>
     <h3>Área da equipe do Hub</h3>
