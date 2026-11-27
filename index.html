@@ -273,7 +273,6 @@ html.wide .wrap{gap:12px}
     </div>
     <div class="row" style="margin-top:16px">
       <button class="btn" id="btnNextP">Próximo participante</button>
-      <button class="btn ghost" id="btnBonus">Bônus: framework LEARN</button>
       <button class="btn ghost" id="btnCopy">Copiar resultado</button>
       <span class="toast" id="toast"></span>
     </div>
@@ -314,7 +313,7 @@ html.wide .wrap{gap:12px}
     </div>
   </section>
 
-  <footer>Uma experiência do Hub do Conhecimento · PMI Pernambuco · XVI Conferência de Gestão, Projetos e Liderança 2026<br>Conteúdo baseado em PMI Essentials: M.O.R.E. – Maximizing Project Success (PMI, 2025). M.O.R.E. e PMI Talent Triangle® são do Project Management Institute. Versão 1.9.</footer>
+  <footer>Uma experiência do Hub do Conhecimento · PMI Pernambuco · XVI Conferência de Gestão, Projetos e Liderança 2026<br>Conteúdo baseado em PMI Essentials: M.O.R.E. – Maximizing Project Success (PMI, 2025). M.O.R.E. e PMI Talent Triangle® são do Project Management Institute. Versão 1.10.</footer>
 
   <section class="admin" id="adminPin" hidden>
     <h3>Área da equipe do Hub</h3>
@@ -644,7 +643,6 @@ $('btnPrev').addEventListener('click', () => { if(i > 0){ i--; renderQ(); } });
 $('btnConfirm').addEventListener('click', confirmMulti);
 $('btnNextP').addEventListener('click', () => { pending = null; done = false; $('nome').value=''; $('email').value=''; $('optin').checked=false; optin=false; selfWeak=null; $('selfOpts').querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); show('start'); $('nome').focus(); });
 $('btnCopy').addEventListener('click', () => copyText(window._share, $('toast')));
-$('btnBonus').addEventListener('click', () => { $('btnBonusDone').hidden = true; matchGame($('bonusBox'), $('bonusStatus'), LEARN, () => { $('btnBonusDone').hidden = false; }); show('bonus'); });
 $('btnBonusDone').addEventListener('click', () => show('result'));
 $('btnExport').addEventListener('click', () => {
   let l = []; try { l = JSON.parse(localStorage.getItem('more-participantes')||'[]'); } catch(e){}
