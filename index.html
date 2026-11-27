@@ -140,6 +140,15 @@ footer{font-size:13px;color:var(--muted);text-align:center;line-height:1.5}
 .toast{font-size:14px;color:var(--ok)}
 .op{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.bar .t i,.opt{transition:none}}
+/* v1.4 — telas grandes (totem/monitor): a coluna é ampliada para ocupar a tela, em retrato ou paisagem */
+html.big body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+html.big .wrap{zoom:var(--z,1);max-width:var(--w,640px);width:100%;margin:auto}
+html.wide #start{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;align-content:start}
+html.wide #start>*{grid-column:1}
+html.wide #start>.field:nth-of-type(4){grid-column:2;grid-row:1/span 4;margin-top:0;align-self:center}
+html.wide #start>.row{grid-column:2;grid-row:5;align-self:start}
+html.wide body{padding-block:12px 16px}
+html.wide .wrap{gap:12px}
 </style>
 
 <div class="wrap">
@@ -286,7 +295,7 @@ footer{font-size:13px;color:var(--muted);text-align:center;line-height:1.5}
     </div>
   </section>
 
-  <footer>Uma experiência do Hub do Conhecimento · PMI Pernambuco · XVI Conferência de Gestão, Projetos e Liderança 2026<br>Conteúdo baseado em PMI Essentials: M.O.R.E. – Maximizing Project Success (PMI, 2025). M.O.R.E. e PMI Talent Triangle® são do Project Management Institute. Versão 1.3.</footer>
+  <footer>Uma experiência do Hub do Conhecimento · PMI Pernambuco · XVI Conferência de Gestão, Projetos e Liderança 2026<br>Conteúdo baseado em PMI Essentials: M.O.R.E. – Maximizing Project Success (PMI, 2025). M.O.R.E. e PMI Talent Triangle® são do Project Management Institute. Versão 1.4.</footer>
 
   <section class="admin" id="adminPin" hidden>
     <h3>Área da equipe do Hub</h3>
@@ -306,6 +315,23 @@ footer{font-size:13px;color:var(--muted);text-align:center;line-height:1.5}
   </section>
 </div>
 
+<script>
+/* v1.4 — escala para totem/monitor. Celular e tablet pequeno ficam como antes. */
+(function(){
+  var root=document.documentElement;
+  function fit(){
+    var vw=window.innerWidth, vh=window.innerHeight;
+    var wide = vw/vh > 1.2;                 // paisagem: coluna mais larga
+    var base = wide ? 1000 : 640;            // largura de projeto da coluna
+    var z = Math.min((vw-32)/base, vh/(wide?700:900), 3.2);
+    if(vw < 900 || z < 1.1){ root.classList.remove('big','wide'); root.style.removeProperty('--z'); root.style.removeProperty('--w'); return; }
+    root.classList.add('big'); root.classList.toggle('wide', wide);
+    root.style.setProperty('--z', z.toFixed(3));
+    root.style.setProperty('--w', base+'px');
+  }
+  fit(); window.addEventListener('resize', fit); window.addEventListener('orientationchange', fit);
+})();
+</script>
 <script>
 /* ===== CONFIGURAÇÃO (edite aqui) ===== */
 const CONFIG = {
